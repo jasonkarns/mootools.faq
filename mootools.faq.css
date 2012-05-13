@@ -1,21 +1,41 @@
 /* FAQ */
 .faq-answer,
 .collapse .faq-answer {
-    display:none;
+    height:0;
+    overflow:hidden;
 }
 .expand,
 .expand .faq-answer,
 .faq-answer:target,
 .faq-category:target .faq-answer {
-    display:block;
+    height:100px;
 }
 
 .expand .collapse {
-    display:none;
+    height:0;
 }
 .collapse .expand {
-    display:block;
+    height:100px;
 }
+
+.faq-answer {
+    -webkit-transition: all 1s ease;
+    /*-webkit-animation: highlight 4s linear;*/
+}
+
+
+
+@-webkit-keyframes expand {
+    0% { opacity:0; height:0; overflow:hidden; display:none; }
+    1% { display:block; }
+    95% { opacity:1; height:100px; }
+    100% { height:auto; }
+}
+/*
+#nutrition :target .nutrition_facts .facts {
+    -webkit-animation: highlight 4s linear;
+}
+*/
 
 
 
